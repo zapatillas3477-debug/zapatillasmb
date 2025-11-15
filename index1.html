@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapatillas MB - Estilo Nike Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --secondary-black: #1a1a1a;
+            --accent-gray: #333333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --white: #ffffff;
+            --text-color: #2d2d2d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--white), var(--light-gray));
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--primary-black);
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            animation: pulse 2s infinite;
+        }
+        
+        .nike-swoosh {
+            width: 50px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 10px 0 0 10px;
+            position: relative;
+            margin-right: 10px;
+            transform: rotate(-5deg);
+        }
+        
+        .nike-swoosh:before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 5px solid var(--white);
+            border-radius: 50%;
+            top: -15px;
+            left: 25px;
+            clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--medium-gray);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--medium-gray);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+        
+        .price-tag {
+            background-color: var(--accent-gray);
+            color: var(--white);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gray);
+            color: var(--white);
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            background-color: var(--white);
+            color: var(--primary-black);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-black);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gray);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary-black);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--light-gray), var(--medium-gray));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-img img {
+            max-width: 85%;
+            transition: transform 0.5s;
+            filter: grayscale(20%);
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1) rotate(2deg);
+            filter: grayscale(0%);
+        }
+        
+        .product-content {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .product-content h3 {
+            color: var(--primary-black);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .product-content p {
+            margin-bottom: 20px;
+            color: var(--accent-gray);
+        }
+        
+        .price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: var(--accent-gray);
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary-black), var(--primary-black));
+            color: var(--white);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .testimonial-card::before {
+            content: """;
+            font-size: 5rem;
+            color: var(--medium-gray);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            opacity: 0.7;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--accent-gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--medium-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-black), var(--secondary-black));
+            color: var(--white);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            background-color: var(--medium-gray);
+            color: var(--primary-black);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details p {
+            margin-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--primary-black);
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--medium-gray);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="nike-swoosh"></div>
+                    Zapatillas MB
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#caracteristicas">Características</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Las Mejores Zapatillas Nike</h1>
+            <p>Descubre nuestra colección exclusiva de zapatillas MB, inspirada en los mejores diseños Nike. Comodidad, estilo y durabilidad garantizada.</p>
+            <div class="price-tag">Desde $90.000 COP</div>
+            <a href="#productos" class="btn">Ver Colección</a>
+            <a href="#contacto" class="btn">Comprar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Colección Nike</h2>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card floating">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Air Max 270">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Air Max 270</h3>
+                        <p>Zapatillas con tecnología Air Max para máxima amortiguación y comodidad durante todo el día.</p>
+                        <div class="price">$450.000 COP <span>$520.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card floating" style="animation-delay: 0.2s;">
+                    <div class="product-badge">Más Vendido</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Air Force 1">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Air Force 1</h3>
+                        <p>El clásico urbano por excelencia. Diseño limpio y versátil para cualquier ocasión.</p>
+                        <div class="price">$380.000 COP <span>$420.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card floating" style="animation-delay: 0.4s;">
+                    <div class="product-badge">Oferta</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike React Infinity Run">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike React Infinity Run</h3>
+                        <p>Diseñadas para corredores que buscan comodidad y reducción de lesiones. Tecnología React.</p>
+                        <div class="price">$520.000 COP <span>$580.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card floating" style="animation-delay: 0.6s;">
+                    <div class="product-badge">Limitado</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Dunk Low">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Dunk Low</h3>
+                        <p>Icono del skateboarding con estilo retro. Colores vibrantes y diseño atemporal.</p>
+                        <div class="price">$390.000 COP <span>$450.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card floating" style="animation-delay: 0.8s;">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Air Jordan 1">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Air Jordan 1</h3>
+                        <p>El modelo que revolucionó el baloncesto. Diseño icónico y legado incomparable.</p>
+                        <div class="price">$550.000 COP <span>$620.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card floating" style="animation-delay: 1.0s;">
+                    <div class="product-badge">Exclusivo</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Blazer Mid">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Blazer Mid</h3>
+                        <p>Clásico reinventado con cuero premium y suela de goma duradera. Estilo vintage.</p>
+                        <div class="price">$320.000 COP <span>$380.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card floating" style="animation-delay: 1.2s;">
+                    <div class="product-badge">Oferta</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Pegasus 38">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Pegasus 38</h3>
+                        <p>Zapatillas de running con amortiguación React. Ideales para entrenamientos diarios.</p>
+                        <div class="price">$480.000 COP <span>$540.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card floating" style="animation-delay: 1.4s;">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Metcon 7">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Metcon 7</h3>
+                        <p>Diseñadas para cross-training con estabilidad excepcional y durabilidad mejorada.</p>
+                        <div class="price">$510.000 COP <span>$570.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card floating" style="animation-delay: 1.6s;">
+                    <div class="product-badge">Limitado</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike Vaporfly Next%">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike Vaporfly Next%</h3>
+                        <p>Tecnología de carreras de élite con placa de fibra de carbono y espuma ZoomX.</p>
+                        <div class="price">$890.000 COP <span>$950.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card floating" style="animation-delay: 1.8s;">
+                    <div class="product-badge">Exclusivo</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nike SB Dunk High">
+                    </div>
+                    <div class="product-content">
+                        <h3>Nike SB Dunk High</h3>
+                        <p>Zapatillas de skate con mayor soporte en el tobillo y durabilidad mejorada.</p>
+                        <div class="price">$420.000 COP <span>$480.000 COP</span></div>
+                        <a href="#contacto" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="caracteristicas">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Por Qué Elegir Zapatillas MB?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Calidad Premium</h3>
+                    <p>Materiales de primera calidad que garantizan durabilidad y confort.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Diseño Exclusivo</h3>
+                    <p>Estilos únicos inspirados en las mejores marcas como Nike.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Envío Gratis</h3>
+                    <p>Envío gratuito a todo el país en compras superiores a $150.000 COP.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Garantía</h3>
+                    <p>Garantía de 6 meses en todos nuestros productos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo Que Dicen Nuestros Clientes</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Compré las Nike Air Max 270 y son increíblemente cómodas. Las uso para caminar todos los días y son perfectas. ¡Las recomiendo 100%!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CP</div>
+                        <div>
+                            <h4>Carlos Pérez</h4>
+                            <p>Bogotá</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Las Nike Air Force 1 son las zapatillas más cómodas que he tenido. El diseño es moderno y se ven geniales con todo. Excelente servicio de Zapatillas MB."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AG</div>
+                        <div>
+                            <h4>Ana González</h4>
+                            <p>Medellín</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Excelente calidad y atención al cliente. Recibí mi pedido de Nike React rápidamente y las zapatillas superaron mis expectativas. Volveré a comprar."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JR</div>
+                        <div>
+                            <h4>Javier Ramírez</h4>
+                            <p>Cali</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <p>Teléfono</p>
+                            <p><strong>314 726 4970</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <p>Email</p>
+                            <p><strong>zapatillas.3.477@gmail.com</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <p>Horario de Atención</p>
+                            <p><strong>Lunes a Sábado: 9:00 AM - 7:00 PM</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Solicita Información</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Teléfono" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Mensaje" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="nike-swoosh"></div>
+                    Zapatillas MB
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/nike?igsh=MW5rbHFibWVwcTlmcg==" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/17Rcmnw8Hm/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 Zapatillas MB. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+            this.reset();
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add floating animation to product cards with delay
+        document.querySelectorAll('.product-card').forEach((card, index) => {
+            card.style.animationDelay = ${index * 0.2}s;
+        });
+    </script>
+</body>
+</html>
